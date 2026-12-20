@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fi">
+<html lang="fi-FI">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,6 +44,10 @@
     .holiday-range{background:#f5f8fc;border:1px solid #e2e8f1;border-radius:12px;padding:13px;margin:12px 0}
     .holiday-range .hint{margin-top:12px}
     .holiday-status{font-size:12px;color:#52708c;background:#f3f7fc;border-radius:9px;padding:10px 12px;margin:12px 0;line-height:1.55}
+    .holiday-date-time-group + .holiday-date-time-group{margin-top:17px;padding-top:16px;border-top:1px solid #e0e8f2}
+    .holiday-date-time-group h4{font-size:13px;font-weight:750;color:#203953;margin:0 0 12px}
+    .holiday-range .formgrid{align-items:end}
+    input[inputmode="numeric"]{font-variant-numeric:tabular-nums}
     .line-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rate-note{display:inline-block;color:#6b7b92;font-size:12px;font-weight:500}.rowvalue-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.rate-note.right{text-align:right}.amount-input-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.hint.compact{margin-top:8px}
 </style>
 </head>
@@ -82,8 +86,8 @@
           <form id="shiftForm">
             <div class="fieldbox"><label class="field" for="shiftDate">Työpäivä</label><input type="date" id="shiftDate" name="date" required></div>
             <div class="formgrid">
-              <div class="fieldbox"><label class="field" for="start">Aloitus</label><input type="time" id="start" name="start" value="08:00" required></div>
-              <div class="fieldbox"><label class="field" for="end">Lopetus</label><input type="time" id="end" name="end" value="16:00" required></div>
+              <div class="fieldbox"><label class="field" for="start">Aloitus</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" id="start" name="start" value="08:00" required></div>
+              <div class="fieldbox"><label class="field" for="end">Lopetus</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" id="end" name="end" value="16:00" required></div>
             </div>
             <div class="fieldbox" style="margin-top:17px"><label class="field" for="extra">Kertakorvaus (€)</label><input type="number" id="extra" name="extra" min="0" step="0.01" value="0"></div>
             <div class="hint">Kertakorvaus lisätään erillisenä summana. Ilta-, yö- ja pyhäkorotukset lasketaan <strong>vain perustuntipalkasta</strong>, ei kertakorvauksesta.</div>
@@ -97,8 +101,20 @@
               </select>
               <div id="holidayAutoInfo" class="holiday-status" aria-live="polite"></div>
               <div id="holidayWindowFields" class="holiday-range" hidden>
-                <div class="fieldbox"><label class="field" for="holidayStart">Pyhäkorvaus alkaa (päivä ja klo)</label><input id="holidayStart" name="holidayStart" type="datetime-local"></div>
-                <div class="fieldbox"><label class="field" for="holidayEnd">Pyhäkorvaus päättyy (päivä ja klo)</label><input id="holidayEnd" name="holidayEnd" type="datetime-local"></div>
+                <div class="holiday-date-time-group">
+                  <h4>Pyhäkorvaus alkaa</h4>
+                  <div class="formgrid">
+                    <div class="fieldbox"><label class="field" for="holidayStartDate">Aloituspäivä</label><input id="holidayStartDate" name="holidayStartDate" type="date"></div>
+                    <div class="fieldbox"><label class="field" for="holidayStartTime">Aloituskellonaika (24 h)</label><input id="holidayStartTime" name="holidayStartTime" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Esimerkiksi 22:00" autocomplete="off"></div>
+                  </div>
+                </div>
+                <div class="holiday-date-time-group">
+                  <h4>Pyhäkorvaus päättyy</h4>
+                  <div class="formgrid">
+                    <div class="fieldbox"><label class="field" for="holidayEndDate">Lopetuspäivä</label><input id="holidayEndDate" name="holidayEndDate" type="date"></div>
+                    <div class="fieldbox"><label class="field" for="holidayEndTime">Lopetuskellonaika (24 h)</label><input id="holidayEndTime" name="holidayEndTime" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Esimerkiksi 06:00" autocomplete="off"></div>
+                  </div>
+                </div>
                 <div class="hint">Valitse aikaväli työvuoron sisältä. Voit asettaa esimerkiksi pyhäajan alkamaan klo 00.00 tai päättymään klo 00.00. Tämä ohittaa työvuoron automaattiset pyhätunnit ja aattokorotuksen.</div>
               </div>
             </div>
@@ -122,11 +138,11 @@
             </div>
             <div class="settinggroup"><h3>Iltalisä</h3>
               <div class="formgrid"><div class="fieldbox"><label class="field">Laskentatapa</label><select name="eveningMode"><option value="percent">% perustuntipalkasta</option><option value="euro">€/h</option></select></div><div class="fieldbox"><label class="field">Lisän määrä</label><input type="number" name="eveningValue" min="0" step="0.01" required></div>
-              <div class="fieldbox"><label class="field">Alkaa</label><input type="time" name="eveningStart" required></div><div class="fieldbox"><label class="field">Päättyy</label><input type="time" name="eveningEnd" required></div></div>
+              <div class="fieldbox"><label class="field">Alkaa</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" name="eveningStart" required></div><div class="fieldbox"><label class="field">Päättyy</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" name="eveningEnd" required></div></div>
             </div>
             <div class="settinggroup"><h3>Yölisä</h3>
               <div class="formgrid"><div class="fieldbox"><label class="field">Laskentatapa</label><select name="nightMode"><option value="percent">% perustuntipalkasta</option><option value="euro">€/h</option></select></div><div class="fieldbox"><label class="field">Lisän määrä</label><input type="number" name="nightValue" min="0" step="0.01" required></div>
-              <div class="fieldbox"><label class="field">Alkaa</label><input type="time" name="nightStart" required></div><div class="fieldbox"><label class="field">Päättyy</label><input type="time" name="nightEnd" required></div></div>
+              <div class="fieldbox"><label class="field">Alkaa</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" name="nightStart" required></div><div class="fieldbox"><label class="field">Päättyy</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" name="nightEnd" required></div></div>
             </div>
             <div class="settinggroup"><h3>Viikonloput ja pyhäpäivät</h3>
               <div class="formgrid"><div class="fieldbox"><label class="field">Lauantailisä (%)</label><input type="number" name="saturday" min="0" step="0.01" required></div><div class="fieldbox"><label class="field">Sunnuntaikorotus (%)</label><input type="number" name="sunday" min="0" step="0.01" required></div><div class="fieldbox"><label class="field">Pyhäpäiväkorotus (%)</label><input type="number" name="holiday" min="0" step="0.01" required></div></div>
@@ -135,7 +151,7 @@
             </div>
             <div class="settinggroup"><h3>Pyhää edeltävä ilta</h3><div class="hint">Halutessasi voit ottaa käyttöön korotuksen pyhää edeltävälle illalle. Sitä ei lisätä toiseen kertaan, jos päivä on jo kokonainen pyhäpäivä.</div>
               <label class="check"><input type="checkbox" name="previousEve">Käytä edeltävän illan lisäkorotusta</label>
-              <div class="formgrid"><div class="fieldbox"><label class="field">Korotus alkaa klo</label><input type="time" name="eveStart" required></div><div class="fieldbox"><label class="field">Korotus (%)</label><input type="number" name="evePercent" min="0" step="0.01" required></div></div>
+              <div class="formgrid"><div class="fieldbox"><label class="field">Korotus alkaa klo</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" name="eveStart" required></div><div class="fieldbox"><label class="field">Korotus (%)</label><input type="number" name="evePercent" min="0" step="0.01" required></div></div>
               <label class="check"><input type="checkbox" name="stack">Ilta- ja yölisät maksetaan pyhäkorotuksen lisäksi</label>
             </div>
             <div class="actions"><button class="btn" type="submit">Tallenna uusi palkkaversio</button></div>
@@ -291,7 +307,9 @@
     const form=el('shiftForm');
     const mode=form.elements.holidayMode.value;
     const holidayOverride=mode==='custom'
-      ?{mode:'custom',start:form.elements.holidayStart.value,end:form.elements.holidayEnd.value}
+      ?{mode:'custom',
+        start:form.elements.holidayStartDate.value+'T'+form.elements.holidayStartTime.value,
+        end:form.elements.holidayEndDate.value+'T'+form.elements.holidayEndTime.value}
       :mode==='none'?{mode:'none'}:null;
     return {date:form.elements.date.value,start:form.elements.start.value,end:form.elements.end.value,extra:form.elements.extra.value,holidayOverride};
   }
@@ -300,7 +318,7 @@
   }
   function initHolidayWindow(){
     if(el('holidayMode').value!=='custom')return;
-    if(el('holidayStart').value&&el('holidayEnd').value)return;
+    if(el('holidayStartDate').value&&el('holidayStartTime').value&&el('holidayEndDate').value&&el('holidayEndTime').value)return;
     try{
       const input=currentShiftInput();
       const calendar=calculate({...input,holidayOverride:null});
@@ -308,8 +326,10 @@
       const base=getDate(y,m,d).getTime(),begin=base+minutes(input.start)*60000;
       const length=calendar.duration;
       const guessed=calendar.holidayWindows[0]||{start:dateTimeValue(begin),end:dateTimeValue(begin+length*60000)};
-      el('holidayStart').value=guessed.start;
-      el('holidayEnd').value=guessed.end;
+      if(!el('holidayStartDate').value)el('holidayStartDate').value=guessed.start.slice(0,10);
+      if(!el('holidayStartTime').value)el('holidayStartTime').value=guessed.start.slice(11,16);
+      if(!el('holidayEndDate').value)el('holidayEndDate').value=guessed.end.slice(0,10);
+      if(!el('holidayEndTime').value)el('holidayEndTime').value=guessed.end.slice(11,16);
     }catch(error){/* Täytä ajat käyttäjän valitsemisen jälkeen. */}
   }
   function originalShift(){return data.shifts.find(s=>s.id===editingId)||null}
@@ -352,9 +372,8 @@
         const value=key==='extra'?x.extra:x.sums[key];
         const calculated=key==='extra'?auto.extra:auto.sums[key];
         const manuallyChanged=Object.prototype.hasOwnProperty.call(manualValues,key)&&manualEnabled;
-        const showRate=['base','evening','night'].includes(key)&&countedMins>0;
-        const perHour=showRate?'<span class="rate-note">'+rateText(value,countedMins)+'</span>':'';
-        const left='<div class="line-main"><span>'+escapeHtml(title+counted)+'</span>'+(manuallyChanged?' <span class="pill soft">Korjattu</span>':'')+perHour+'</div>';
+        const showRate=key!=='extra'&&countedMins>0;
+        const left='<div class="line-main"><span>'+escapeHtml(title+counted)+'</span>'+(manuallyChanged?' <span class="pill soft">Korjattu</span>':'')+'</div>';
         const right=manualOpen
           ?'<div class="amount-input-wrap"><input class="amount-input" aria-label="'+escapeHtml(title)+' euroina" type="number" min="0" max="100000000" step="0.01" data-manual-field="'+key+'" value="'+String(value)+'"><span class="auto-reference">Automaattinen '+money(calculated)+'</span>'+(showRate?'<span class="rate-note right">'+rateText(value,countedMins)+'</span>':'')+'</div>'
           :'<div class="rowvalue-wrap"><span>'+money(value)+'</span>'+(showRate?'<span class="rate-note right">'+rateText(value,countedMins)+'</span>':'')+'</div>';
@@ -373,7 +392,7 @@
   }
   function resetEdit(){
     editingId=null;manualEnabled=false;manualOpen=false;manualValues={};manualNote='';
-    el('holidayMode').value='auto';el('holidayStart').value='';el('holidayEnd').value='';
+    el('holidayMode').value='auto';['holidayStartDate','holidayStartTime','holidayEndDate','holidayEndTime'].forEach(id=>el(id).value='');
     el('shiftFormTitle').textContent='Työvuoron tiedot';
     el('editingNotice').hidden=true;el('cancelEdit').hidden=true;
     el('saveShift').textContent='Tallenna työvuoro';
@@ -386,8 +405,12 @@
     el('end').value=old.end;el('extra').value=old.extra;
     const override=old.holidayOverride||null;
     el('holidayMode').value=override?override.mode:'auto';
-    el('holidayStart').value=override&&override.mode==='custom'?override.start:'';
-    el('holidayEnd').value=override&&override.mode==='custom'?override.end:'';
+    const savedStart=override&&override.mode==='custom'?override.start||'':'';
+    const savedEnd=override&&override.mode==='custom'?override.end||'':'';
+    el('holidayStartDate').value=savedStart.slice(0,10);
+    el('holidayStartTime').value=savedStart.slice(11,16);
+    el('holidayEndDate').value=savedEnd.slice(0,10);
+    el('holidayEndTime').value=savedEnd.slice(11,16);
     el('shiftFormTitle').textContent='Muokkaa tallennettua työvuoroa';
     el('editingNotice').hidden=false;el('cancelEdit').hidden=false;
     el('saveShift').textContent='Tallenna muutokset';
@@ -437,6 +460,19 @@
   document.querySelectorAll('[data-goto]').forEach(button=>button.addEventListener('click',()=>page(button.dataset.goto)));
   el('month').value=localToday().slice(0,7);el('shiftDate').value=localToday();
   el('month').addEventListener('change',drawHome);
+  // Text controls ensure 24-hour presentation on every browser, including those
+  // whose native time picker uses 12 AM/PM. Normalize familiar typing formats.
+  document.querySelectorAll('input[inputmode="numeric"]').forEach(input=>{
+    input.addEventListener('blur',()=>{
+      const raw=input.value.trim();
+      const numbers=raw.replace(/[.]/g,':');
+      const normalized=/^\d{4}$/.test(numbers)?numbers.slice(0,2)+':'+numbers.slice(2):numbers;
+      if(/^\d{2}:\d{2}$/.test(normalized)&&Number.isFinite(minutes(normalized))&&input.value!==normalized){
+        input.value=normalized;
+        if(input.closest('#shiftForm'))renderPreview();
+      }
+    });
+  });
   el('shiftForm').addEventListener('input',renderPreview);
   el('holidayMode').addEventListener('change',()=>{initHolidayWindow();renderPreview()});
   el('preview').addEventListener('click',e=>{
@@ -477,7 +513,7 @@
   });
   el('settingsForm').addEventListener('submit',e=>{
     e.preventDefault();const v=settingsValues(),msg=el('settingsMessage');
-    const errors=!/^\d{4}-\d{2}-\d{2}$/.test(v.effective)||!Number.isFinite(Date.parse(v.effective))||v.hourly<=0||Object.entries(v).some(([k,x])=>['eveningValue','nightValue','saturday','sunday','holiday','evePercent'].includes(k)&&(!Number.isFinite(x)||x<0));
+    const errors=!/^\d{4}-\d{2}-\d{2}$/.test(v.effective)||!Number.isFinite(Date.parse(v.effective))||v.hourly<=0||['eveningStart','eveningEnd','nightStart','nightEnd','eveStart'].some(k=>!Number.isFinite(minutes(v[k])))||Object.entries(v).some(([k,x])=>['eveningValue','nightValue','saturday','sunday','holiday','evePercent'].includes(k)&&(!Number.isFinite(x)||x<0));
     if(errors){msg.className='toast error';msg.textContent='Tarkista palkka, korvausten määrät ja päivämäärä.';return}
     const old=[...data.versions];data.versions=data.versions.filter(x=>x.effective!==v.effective);data.versions.push(v);data.versions.sort((a,b)=>a.effective.localeCompare(b.effective));
     if(!persist()){data.versions=old;return}
