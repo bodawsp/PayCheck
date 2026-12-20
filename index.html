@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#101d35">
   <meta name="description" content="PayCheck — työvuorojen kirjaus ja arvioitu bruttopalkka">
   <title>PayCheck – tuntikirjaus</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PayCheck">
   <style>
     :root{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#14233b;background:#f3f6fb;font-synthesis:none}
     *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -48,13 +54,15 @@
     .holiday-date-time-group h4{font-size:13px;font-weight:750;color:#203953;margin:0 0 12px}
     .holiday-range .formgrid{align-items:end}
     input[inputmode="numeric"]{font-variant-numeric:tabular-nums}
+    .break-settings{margin-top:19px;border-top:1px solid #e6edf5;padding-top:18px}.break-settings h3{margin:0 0 6px;font-size:15px}.break-settings .formgrid{margin-top:12px}.break-edit{margin:16px 0;padding:13px;border:1px solid #dfe7f3;background:#f5f8fc;border-radius:12px}.break-edit label{margin-bottom:7px}.break-edit input{max-width:180px}.break-edit p{margin:8px 0 0}
+    [hidden]{display:none!important}
     .line-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rate-note{display:inline-block;color:#6b7b92;font-size:12px;font-weight:500}.rowvalue-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.rate-note.right{text-align:right}.amount-input-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.hint.compact{margin-top:8px}
 </style>
 </head>
 <body>
   <header class="top">
     <div class="brand"><div class="logo">€</div><div><strong>PayCheck</strong><small>Työvuorot & palkkaseuranta</small></div></div>
-    <div class="edition">Ensimmäinen versio · paikallinen tallennus</div>
+    <div class="edition">Versio 1.2 · paikallinen tallennus</div>
   </header>
   <main class="wrap">
     <nav class="tabs" aria-label="Sovelluksen osiot">
@@ -88,6 +96,15 @@
             <div class="formgrid">
               <div class="fieldbox"><label class="field" for="start">Aloitus</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" id="start" name="start" value="08:00" required></div>
               <div class="fieldbox"><label class="field" for="end">Lopetus</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" id="end" name="end" value="16:00" required></div>
+            </div>
+            <div class="break-settings">
+              <h3>Tauon pituus</h3>
+              <p class="muted mini">Työpäivän palkattoman ajan määrä (esim. lounasaika, palkaton lääkärikäynti tai muu).</p>
+              <div class="formgrid">
+                <div class="fieldbox"><label class="field" for="breakMinutes">Palkaton tauko (min)</label><input id="breakMinutes" name="breakMinutes" type="number" min="0" max="1440" step="1" value="30" required></div>
+                <div class="fieldbox"><label class="field" for="breakStart">Tauko alkaa klo (24 h, valinnainen)</label><input id="breakStart" name="breakStart" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Esimerkiksi 12:00" autocomplete="off"></div>
+              </div>
+              <p class="muted mini">Jos aloitusaikaa ei anneta, tauko sijoitetaan laskennassa työvuoron puoliväliin. Lisää tauon todellinen alkamisaika, jos ilta-, yö- tai pyhäkorvauksen raja osuu tauon lähelle.</p>
             </div>
             <div class="fieldbox" style="margin-top:17px"><label class="field" for="extra">Kertakorvaus (€)</label><input type="number" id="extra" name="extra" min="0" step="0.01" value="0"></div>
             <div class="hint">Kertakorvaus lisätään erillisenä summana. Ilta-, yö- ja pyhäkorotukset lasketaan <strong>vain perustuntipalkasta</strong>, ei kertakorvauksesta.</div>
@@ -136,6 +153,10 @@
               <div class="fieldbox"><label class="field" for="hourly">Perustuntipalkka (€ / h)</label><input id="hourly" name="hourly" type="number" min="0.01" step="0.01" required></div>
               <div class="fieldbox"><label class="field" for="effective">Uusi versio voimaan</label><input id="effective" name="effective" type="date" required></div>
             </div>
+            <div class="settinggroup"><h3>Tauon pituus – oletusarvo</h3>
+              <div class="fieldbox"><label class="field" for="defaultBreakMinutes">Oletuspituus (min)</label><input type="number" id="defaultBreakMinutes" name="defaultBreakMinutes" min="0" max="1440" step="1" value="30" required></div>
+              <p class="muted mini">Työpäivän palkattoman ajan määrä (esim. lounasaika, palkaton lääkärikäynti tai muu). Oletusarvo ehdotetaan uusille työvuoroille, mutta voit muuttaa sitä työvuorokohtaisesti. Aiemmat kirjaukset säilyvät ennallaan.</p>
+            </div>
             <div class="settinggroup"><h3>Iltalisä</h3>
               <div class="formgrid"><div class="fieldbox"><label class="field">Laskentatapa</label><select name="eveningMode"><option value="percent">% perustuntipalkasta</option><option value="euro">€/h</option></select></div><div class="fieldbox"><label class="field">Lisän määrä</label><input type="number" name="eveningValue" min="0" step="0.01" required></div>
               <div class="fieldbox"><label class="field">Alkaa</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" name="eveningStart" required></div><div class="fieldbox"><label class="field">Päättyy</label><input type="text" inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="HH:MM" title="Kirjoita aika 24 tunnin muodossa, esimerkiksi 22:00" autocomplete="off" name="eveningEnd" required></div></div>
@@ -160,11 +181,11 @@
         </article>
         <aside class="col5">
           <article class="card"><h2>Palkkaversioiden historia</h2><div id="versionList"></div><p class="muted mini">Työvuorolle valitaan laskennassa sen päivänä voimassa ollut palkkaversio. Jo tallennetun työvuoron laskelmaa ei muuteta myöhemmin.</p></article>
-          <article class="card" style="margin-top:18px"><h2>Tietojesi säilyminen</h2><p class="muted">Ensimmäinen versio tallentaa kaiken vain tähän selaimeen. GitHub ei saa palkkatietojasi, eikä niiden tallennus selaimeen ole varmuuskopio.</p><div class="actions"><button class="btn secondary" type="button" id="backup">Lataa varmuuskopio (JSON)</button><label class="btn secondary" for="restore" style="cursor:pointer">Palauta varmuuskopio</label><input id="restore" type="file" accept="application/json,.json" hidden></div></article>
+          <article class="card" style="margin-top:18px"><h2>Tietojesi säilyminen</h2><p class="muted">Kaikki työvuorot ja palkka-asetukset tallentuvat tämän laitteen selaimen tai asennetun sovelluksen paikalliseen tallennustilaan. GitHubiin ei lähetetä kirjauksia. Puhelimen vaihtaminen, selaintietojen poistaminen tai sovelluksen poistaminen voi hävittää tiedot, joten ota varmuuskopio säännöllisesti.</p><div class="actions"><button class="btn secondary" type="button" id="requestStorage">Pyydä pysyvää tallennusta</button><button class="btn secondary" type="button" id="backup">Lataa varmuuskopio (JSON)</button><label class="btn secondary" for="restore" style="cursor:pointer">Palauta varmuuskopio</label><input id="restore" type="file" accept="application/json,.json" hidden></div><p class="muted mini" id="storageInfo" aria-live="polite">Tietojen säilytys riippuu laitteen ja selaimen asetuksista. Suosittelemme JSON-varmuuskopiota.</p></article>
         </aside>
       </div>
     </section>
-    <p class="footer">PayCheck – prototyyppi. Ei sisällä ylityökorvauksia, palkattomia taukoja tai kaikkia työehtosopimusten poikkeuksia. Tarkista aina lopullinen palkka palkkalaskelmasta.</p>
+    <p class="footer">PayCheck – prototyyppi. Palkaton tauko vähennetään palkallisista tunneista, mutta sovellus ei vielä sisällä ylityökorvauksia tai kaikkia työehtosopimusten poikkeuksia. Tarkista aina lopullinen palkka palkkalaskelmasta.</p>
   </main>
 <script>
 'use strict';
@@ -181,7 +202,7 @@
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const DEFAULT = {
-    effective:'2000-01-01', hourly:20,
+    effective:'2000-01-01', hourly:20,defaultBreakMinutes:30,
     eveningMode:'percent', eveningValue:20, eveningStart:'18:00', eveningEnd:'22:00',
     nightMode:'percent', nightValue:30, nightStart:'22:00', nightEnd:'06:00',
     saturday:20, sunday:100, holiday:100, autoHolidays:true,
@@ -195,6 +216,11 @@
   const localToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
   const dateLabel=s=>s.split('-').reverse().join('.');
   const minutes=s=>{if(!/^\d\d:\d\d$/.test(s||''))return NaN;const [h,m]=s.split(':').map(Number);return h<24&&m<60?h*60+m:NaN};
+  function normalizeBreakLength(raw,duration){
+    const value=Number(raw);
+    if(raw===''||raw===null||raw===undefined||!Number.isInteger(value)||value<0||value>duration){throw new Error('Tauon pituuden pitää olla kokonaisina minuutteina 0–'+duration+' minuuttia.');}
+    return value;
+  }
   const within=(t,a,b)=>{const x=minutes(a),y=minutes(b);return x===y?false:x<y?t>=x&&t<y:t>=x||t<y};
   const percent=(base,val)=>base*Number(val)/100;
   const rate=(base,mode,val)=>mode==='percent'?percent(base,val):Number(val);
@@ -248,6 +274,17 @@
     if(!Number.isFinite(a)||!Number.isFinite(b))throw new Error('Tarkista työvuoron kellonajat.');
     if(!Number.isFinite(extra)||extra<0)throw new Error('Kertakorvauksen on oltava vähintään 0 €.');
     const duration=(b<=a?b+1440:b)-a;
+    const unpaid=normalizeBreakLength(input.breakMinutes??0,duration);
+    let breakOffset=Math.floor((duration-unpaid)/2);
+    const explicitBreak=String(input.breakStart??'').trim();
+    if(explicitBreak){
+      const startBreak=minutes(explicitBreak);
+      if(!Number.isFinite(startBreak))throw new Error('Tarkista tauon aloitusaika (HH:MM).');
+      breakOffset=(startBreak-a+1440)%1440;
+      if(breakOffset+unpaid>duration || (unpaid===0&&breakOffset>duration)){
+        throw new Error('Palkattoman tauon pitää sijoittua kokonaan työvuoron sisälle.');
+      }
+    }
     const [y,m,d]=date.split('-').map(Number),origin=getDate(y,m,d).getTime();
     if(!Number.isFinite(origin)||iso(new Date(origin))!==date)throw new Error('Virheellinen päivämäärä.');
     const override=input.holidayOverride||null;
@@ -270,6 +307,13 @@
       const dt=new Date(origin+day*86400000),p=getSettings(iso(dt)),base=Number(p.hourly);
       if(!Number.isFinite(base)||base<=0)throw new Error('Perustuntipalkka puuttuu asetuksista.');
       versions.add(p.effective);
+      if(i>=breakOffset && i<breakOffset+unpaid){
+        if(activeWindowStart!==null){
+          holidayWindows.push({start:dateTimeValue(activeWindowStart),end:dateTimeValue(origin+pos*60000)});
+          activeWindowStart=null;
+        }
+        continue;
+      }
       sums.base+=base/60;
       const holiday=isHoliday(dt,p),sunday=isSunday(dt);
       const stamp=origin+pos*60000;
@@ -300,7 +344,9 @@
     }
     if(activeWindowStart!==null)holidayWindows.push({start:dateTimeValue(activeWindowStart),end:dateTimeValue(shiftTo)});
     for(const k of Object.keys(sums))sums[k]=round(sums[k]);
-    return {duration,sums,counted,holidayWindows,extra:round(extra),total:round(Object.values(sums).reduce((a,b)=>a+b,0)+round(extra)),versions:[...versions]};
+    return {duration:duration-unpaid,grossDuration:duration,breakMinutes:unpaid,
+      breakTime:unpaid?dateTimeLabel(dateTimeValue(shiftFrom+breakOffset*60000)):'',
+      sums,counted,holidayWindows,extra:round(extra),total:round(Object.values(sums).reduce((a,b)=>a+b,0)+round(extra)),versions:[...versions]};
   }
 
   function currentShiftInput(){
@@ -311,7 +357,8 @@
         start:form.elements.holidayStartDate.value+'T'+form.elements.holidayStartTime.value,
         end:form.elements.holidayEndDate.value+'T'+form.elements.holidayEndTime.value}
       :mode==='none'?{mode:'none'}:null;
-    return {date:form.elements.date.value,start:form.elements.start.value,end:form.elements.end.value,extra:form.elements.extra.value,holidayOverride};
+    return {date:form.elements.date.value,start:form.elements.start.value,end:form.elements.end.value,extra:form.elements.extra.value,
+      breakMinutes:form.elements.breakMinutes.value,breakStart:form.elements.breakStart.value.trim(),holidayOverride};
   }
   function showHolidayControls(){
     el('holidayWindowFields').hidden=el('holidayMode').value!=='custom';
@@ -338,6 +385,7 @@
     // Älä laske vanhaa työvuoroa uusilla takautuvilla asetuksilla, jos
     // sen alku-, loppu- ja kertakorvaustiedot eivät ole muuttuneet.
     if(old&&old.date===input.date&&old.start===input.start&&old.end===input.end&&Number(old.extra)===Number(input.extra)
+       &&Number(old.breakMinutes??0)===Number(input.breakMinutes)&&String(old.breakStart||'')===String(input.breakStart||'')
        &&JSON.stringify(old.holidayOverride||null)===JSON.stringify(input.holidayOverride||null)){
       return JSON.parse(JSON.stringify(old.autoResult||old.result));
     }
@@ -361,7 +409,8 @@
     try{
       const auto=autoCalculation(input),x=applyManual(auto);
       const old=originalShift();
-      const calendar=(old&&old.date===input.date&&old.start===input.start&&old.end===input.end&&Number(old.extra)===Number(input.extra)&&old.calendarResult)
+      const calendar=(old&&old.date===input.date&&old.start===input.start&&old.end===input.end&&Number(old.extra)===Number(input.extra)
+        &&Number(old.breakMinutes??0)===Number(input.breakMinutes)&&String(old.breakStart||'')===String(input.breakStart||'')&&old.calendarResult)
         ?old.calendarResult:calculate({...input,holidayOverride:null});
       const calendarRanges=(calendar.holidayWindows||[]).length?calendar.holidayWindows.map(windowLabel).join('; '):'ei pyhäaikaa';
       el('holidayAutoInfo').textContent='Kalenterin mukaan pyhäkorvausta: '+hours(calendar.counted.holiday)+' ('+calendarRanges+').'+(input.holidayOverride?' Käytössä on työvuorokohtainen tarkennus.':'');
@@ -380,18 +429,26 @@
         return '<tr><td>'+left+'</td><td>'+right+'</td></tr>';
       }).join('');
       const isManual=manualEnabled&&Object.keys(manualValues).length>0;
+      const manualBreakField=manualOpen?'<div class="break-edit"><label class="field" for="manualBreakMinutes">Tauon pituus (min)</label><input type="number" id="manualBreakMinutes" data-break-manual="true" min="0" max="1440" step="1" value="'+escapeHtml(input.breakMinutes)+'"><p class="muted mini">Työpäivän palkattoman ajan määrä (esim. lounasaika, palkaton lääkärikäynti tai muu). Muuttuu myös työvuoron perustietoihin ja vähentää kaikkia tauolle osuvia palkallisia tunteja.</p></div>':'';
       const manualNoteArea=manualOpen?'<div style="margin-top:16px"><label class="field" for="manualNote">Korjauksen syy (valinnainen)</label><textarea id="manualNote" placeholder="Esimerkiksi palkkalaskelman mukainen oikaisu...">'+escapeHtml(manualNote)+'</textarea><p class="muted mini">Muokatut summat tallentuvat työvuorolle. Automaattiset summat säilyvät vertailua varten. Muutokset eivät vaikuta palkka-asetuksiin.</p></div>':'';
-      el('preview').innerHTML='<div class="stats"><div class="stat"><span>Työtunteja</span><strong>'+hours(x.duration)+'</strong></div><div class="stat"><span>Voimassa olevat palkkaversiot</span><strong style="font-size:13px">'+x.versions.map(dateLabel).join(', ')+'</strong></div></div>'+ 
+      el('preview').innerHTML='<div class="stats"><div class="stat"><span>Palkalliset tunnit</span><strong>'+hours(x.duration)+'</strong></div><div class="stat"><span>Vuoron kesto</span><strong>'+hours(x.grossDuration??x.duration)+'</strong></div><div class="stat"><span>Tauon pituus</span><strong>'+(x.breakMinutes??0)+' min</strong></div><div class="stat"><span>Voimassa olevat palkkaversiot</span><strong style="font-size:13px">'+x.versions.map(dateLabel).join(', ')+'</strong></div></div>'+ 
         '<div class="holiday-status"><strong>Pyhäkorvaukseen oikeuttavat tunnit: '+hours(x.counted.holiday)+'</strong><br>'+(x.holidayWindows&&x.holidayWindows.length?x.holidayWindows.map(windowLabel).map(escapeHtml).join('<br>'):'Ei pyhäkorvattavia tunteja')+(input.holidayOverride?' <span class="pill soft">Tarkennettu käsin</span>':'')+'</div>'+
         '<table class="breakdown">'+rows+'</table>'+
-        '<div class="actions"><button class="btn secondary small" type="button" data-manual-toggle="true">'+(manualOpen?'Piilota muokkauskentät':'Muokkaa palkkarivejä käsin')+'</button>'+(manualOpen?'<button class="btn secondary small" type="button" data-manual-reset="true">Palauta automaattiset summat</button>':'')+'</div>'+
+        '<div class="actions"><button class="btn secondary small" type="button" data-manual-toggle="true">'+(manualOpen?'Piilota muokkauskentät':'Muokkaa palkkarivejä käsin')+'</button>'+(manualOpen?'<button class="btn secondary small" type="button" data-manual-reset="true">Palauta automaattiset summat</button>':'')+'</div>'+manualBreakField+
         (manualOpen?'<div class="edit-hint" style="margin-top:14px">Muokkaat euromääriä, et palkkaprosentteja. Korjaukset koskevat vain tätä työvuoroa. Kertakorvaus pysyy aina erillisenä.</div>':'')+manualNoteArea+
-        '<div class="divider"></div><div class="banner"><small>PÄIVÄN '+(isManual?'KORJATUT':'ARVIOIDUT')+' BRUTTOANSIOT</small><div class="amount" id="previewTotal">'+money(x.total)+'</div>'+(isManual?'<small>Automaattinen laskelma: '+money(auto.total)+' · Käsin tehty ero: '+money(x.total-auto.total)+'</small>':'<small>Ei sisällä ylityötä tai palkattomia taukoja.</small>')+'</div>';
+        '<div class="divider"></div><div class="banner"><small>PÄIVÄN '+(isManual?'KORJATUT':'ARVIOIDUT')+' BRUTTOANSIOT</small><div class="amount" id="previewTotal">'+money(x.total)+'</div>'+(isManual?'<small>Automaattinen laskelma: '+money(auto.total)+' · Käsin tehty ero: '+money(x.total-auto.total)+'</small>':'<small>Ei sisällä ylityökorvauksia. Palkaton tauko on vähennetty palkallisista tunneista.</small>')+'</div>';
       return {input,result:x,auto};
     }catch(error){el('preview').innerHTML='<div class="hint">'+escapeHtml(error.message)+'</div>';el('holidayAutoInfo').textContent='Tarkista työvuoron ja pyhäajan päivämäärät ja kellonajat.';return null}
   }
+  function defaultBreakFor(date){
+    const setting=getSettings(date||localToday());
+    return Number.isInteger(Number(setting.defaultBreakMinutes))&&Number(setting.defaultBreakMinutes)>=0
+      ?Number(setting.defaultBreakMinutes):30;
+  }
+  let breakTouched=false;
   function resetEdit(){
-    editingId=null;manualEnabled=false;manualOpen=false;manualValues={};manualNote='';
+    editingId=null;manualEnabled=false;manualOpen=false;manualValues={};manualNote='';breakTouched=false;
+    el('breakMinutes').value=String(defaultBreakFor(el('shiftDate').value));el('breakStart').value='';
     el('holidayMode').value='auto';['holidayStartDate','holidayStartTime','holidayEndDate','holidayEndTime'].forEach(id=>el(id).value='');
     el('shiftFormTitle').textContent='Työvuoron tiedot';
     el('editingNotice').hidden=true;el('cancelEdit').hidden=true;
@@ -403,6 +460,8 @@
     manualEnabled=Object.keys(manualValues).length>0;manualOpen=false;manualNote=old.manualNote||'';
     el('shiftDate').value=old.date;el('start').value=old.start;
     el('end').value=old.end;el('extra').value=old.extra;
+    el('breakMinutes').value=String(old.breakMinutes??0);el('breakStart').value=old.breakStart||'';
+    breakTouched=true;
     const override=old.holidayOverride||null;
     el('holidayMode').value=override?override.mode:'auto';
     const savedStart=override&&override.mode==='custom'?override.start||'':'';
@@ -424,18 +483,19 @@
     el('monthlyHours').textContent=hours(list.reduce((t,s)=>t+s.result.duration,0));
     el('monthlyShifts').textContent=String(list.length);
     if(!list.length){el('shiftList').innerHTML='<div class="empty"><strong>Ei kirjattuja työvuoroja</strong>Lisää ensimmäinen työpäivä.</div>';return}
-    el('shiftList').innerHTML=list.map(s=>'<div class="listrow"><div><strong>'+dateLabel(s.date)+'</strong> '+(s.manualValues&&Object.keys(s.manualValues).length?'<span class="pill soft">Korjattu käsin</span>':'')+(s.holidayOverride?'<span class="pill soft">Pyhäaika tarkennettu</span>':'')+'<div class="muted">'+escapeHtml(s.start)+'–'+escapeHtml(s.end)+' · '+hours(s.result.duration)+'</div></div><div><div class="rowvalue">'+money(s.result.total)+'</div><div class="actions" style="margin-top:6px;justify-content:flex-end"><button class="btn secondary small" type="button" data-edit="'+s.id+'" aria-label="Muokkaa työvuoroa '+dateLabel(s.date)+'">Muokkaa</button><button class="btn danger small" type="button" data-remove="'+s.id+'" aria-label="Poista työvuoro '+dateLabel(s.date)+'">Poista</button></div></div></div>').join('');
+    el('shiftList').innerHTML=list.map(s=>'<div class="listrow"><div><strong>'+dateLabel(s.date)+'</strong> '+(s.manualValues&&Object.keys(s.manualValues).length?'<span class="pill soft">Korjattu käsin</span>':'')+(s.holidayOverride?'<span class="pill soft">Pyhäaika tarkennettu</span>':'')+'<div class="muted">'+escapeHtml(s.start)+'–'+escapeHtml(s.end)+' · '+hours(s.result.duration)+' palkallista'+(Number(s.result.breakMinutes||0)>0?' · tauko '+s.result.breakMinutes+' min':'')+'</div></div><div><div class="rowvalue">'+money(s.result.total)+'</div><div class="actions" style="margin-top:6px;justify-content:flex-end"><button class="btn secondary small" type="button" data-edit="'+s.id+'" aria-label="Muokkaa työvuoroa '+dateLabel(s.date)+'">Muokkaa</button><button class="btn danger small" type="button" data-remove="'+s.id+'" aria-label="Poista työvuoro '+dateLabel(s.date)+'">Poista</button></div></div></div>').join('');
   }
   function settingsValues(){
     const form=el('settingsForm');
     const get=n=>form.elements.namedItem(n);
     const asNumber=n=>Number(get(n).value);
-    return {effective:get('effective').value,hourly:asNumber('hourly'),eveningMode:get('eveningMode').value,eveningValue:asNumber('eveningValue'),eveningStart:get('eveningStart').value,eveningEnd:get('eveningEnd').value,nightMode:get('nightMode').value,nightValue:asNumber('nightValue'),nightStart:get('nightStart').value,nightEnd:get('nightEnd').value,saturday:asNumber('saturday'),sunday:asNumber('sunday'),holiday:asNumber('holiday'),autoHolidays:get('autoHolidays').checked,previousEve:get('previousEve').checked,eveStart:get('eveStart').value,evePercent:asNumber('evePercent'),stack:get('stack').checked};
+    return {effective:get('effective').value,hourly:asNumber('hourly'),defaultBreakMinutes:asNumber('defaultBreakMinutes'),eveningMode:get('eveningMode').value,eveningValue:asNumber('eveningValue'),eveningStart:get('eveningStart').value,eveningEnd:get('eveningEnd').value,nightMode:get('nightMode').value,nightValue:asNumber('nightValue'),nightStart:get('nightStart').value,nightEnd:get('nightEnd').value,saturday:asNumber('saturday'),sunday:asNumber('sunday'),holiday:asNumber('holiday'),autoHolidays:get('autoHolidays').checked,previousEve:get('previousEve').checked,eveStart:get('eveStart').value,evePercent:asNumber('evePercent'),stack:get('stack').checked};
   }
   function fillSettings(){
     const latest=[...data.versions].sort((a,b)=>a.effective.localeCompare(b.effective)).at(-1),form=el('settingsForm');
     Object.entries(latest).forEach(([key,value])=>{if(key==='effective')return;const control=form.elements.namedItem(key);if(!control)return;if(control.type==='checkbox')control.checked=Boolean(value);else control.value=value});
     form.elements.namedItem('effective').value=localToday();
+    form.elements.namedItem('defaultBreakMinutes').value=String(latest.defaultBreakMinutes??30);
     drawVersions();
   }
   function drawVersions(){
@@ -449,9 +509,9 @@
   }
   function csv(){
     const month=el('month').value,records=data.shifts.filter(s=>s.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date));
-    const head=['Päivämäärä','Alku','Loppu','Tunnit','Peruspalkka','Iltalisä','Yölisä','Lauantailisä','Pyhäkorotus','Aattokorotus','Kertakorvaus','Yhteensä','Automaattinen yhteensä','Muokattu käsin','Korjauksen syy','Pyhäajan määritys','Pyhäaika alkaa','Pyhäaika päättyy'];
+    const head=['Päivämäärä','Alku','Loppu','Palkalliset tunnit','Vuoron kesto (h)','Tauon pituus (min)','Tauko alkaa','Peruspalkka','Iltalisä','Yölisä','Lauantailisä','Pyhäkorotus','Aattokorotus','Kertakorvaus','Yhteensä','Automaattinen yhteensä','Muokattu käsin','Korjauksen syy','Pyhäajan määritys','Pyhäaika alkaa','Pyhäaika päättyy'];
     const n=x=>String(round(x)).replace('.',',');
-    const rows=records.map(s=>[s.date,s.start,s.end,n(s.result.duration/60),...['base','evening','night','saturday','holiday','eve'].map(k=>n(s.result.sums[k])),n(s.result.extra),n(s.result.total),n((s.autoResult||s.result).total),s.manualValues&&Object.keys(s.manualValues).length?'Kyllä':'Ei',s.manualNote||'',s.holidayOverride?.mode||'auto',s.holidayOverride?.start||'',s.holidayOverride?.end||'']);
+    const rows=records.map(s=>[s.date,s.start,s.end,n(s.result.duration/60),n((s.result.grossDuration??s.result.duration)/60),String(s.result.breakMinutes??0),s.breakStart||'',...['base','evening','night','saturday','holiday','eve'].map(k=>n(s.result.sums[k])),n(s.result.extra),n(s.result.total),n((s.autoResult||s.result).total),s.manualValues&&Object.keys(s.manualValues).length?'Kyllä':'Ei',s.manualNote||'',s.holidayOverride?.mode||'auto',s.holidayOverride?.start||'',s.holidayOverride?.end||'']);
     const escaped=a=>a.map(v=>{let text=String(v);if(/^[\s]*[=+@\-]/.test(text)&&!/^[-]?\d+(?:[,.]\d+)?$/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"'}).join(';');
     download('\ufeff'+[head,...rows].map(escaped).join('\r\n'),'PayCheck-'+month+'.csv','text/csv;charset=utf-8');
   }
@@ -474,6 +534,17 @@
     });
   });
   el('shiftForm').addEventListener('input',renderPreview);
+  el('breakMinutes').addEventListener('input',()=>{breakTouched=true});
+  el('shiftDate').addEventListener('change',()=>{
+    if(!editingId&&!breakTouched)el('breakMinutes').value=String(defaultBreakFor(el('shiftDate').value));
+    renderPreview();
+  });
+  el('preview').addEventListener('change',e=>{
+    if(!e.target.matches('[data-break-manual]'))return;
+    const value=e.target.value;
+    if(value.trim()===''||!Number.isInteger(Number(value))||Number(value)<0){alert('Tauon pituuden pitää olla kokonaisina minuutteina.');renderPreview();return;}
+    el('breakMinutes').value=value;breakTouched=true;renderPreview();
+  });
   el('holidayMode').addEventListener('change',()=>{initHolidayWindow();renderPreview()});
   el('preview').addEventListener('click',e=>{
     const toggle=e.target.closest('[data-manual-toggle]'),reset=e.target.closest('[data-manual-reset]');
@@ -503,7 +574,7 @@
       calendarResult:calculate({...p.input,holidayOverride:null}),manualValues:manual,
       manualNote:manualEnabled?manualNote:'',
       updatedAt:new Date().toISOString(),
-      history:old?[...(old.history||[]),{at:new Date().toISOString(),result:old.result,date:old.date,start:old.start,end:old.end,holidayOverride:old.holidayOverride||null}]:[]};
+      history:old?[...(old.history||[]),{at:new Date().toISOString(),result:old.result,date:old.date,start:old.start,end:old.end,breakMinutes:old.breakMinutes??0,breakStart:old.breakStart||'',holidayOverride:old.holidayOverride||null}]:[]};
     const before=[...data.shifts];
     if(old)data.shifts=data.shifts.map(s=>s.id===old.id?row:s);
     else data.shifts.push(row);
@@ -513,11 +584,12 @@
   });
   el('settingsForm').addEventListener('submit',e=>{
     e.preventDefault();const v=settingsValues(),msg=el('settingsMessage');
-    const errors=!/^\d{4}-\d{2}-\d{2}$/.test(v.effective)||!Number.isFinite(Date.parse(v.effective))||v.hourly<=0||['eveningStart','eveningEnd','nightStart','nightEnd','eveStart'].some(k=>!Number.isFinite(minutes(v[k])))||Object.entries(v).some(([k,x])=>['eveningValue','nightValue','saturday','sunday','holiday','evePercent'].includes(k)&&(!Number.isFinite(x)||x<0));
+    const errors=!/^\d{4}-\d{2}-\d{2}$/.test(v.effective)||!Number.isFinite(Date.parse(v.effective))||v.hourly<=0||!Number.isInteger(v.defaultBreakMinutes)||v.defaultBreakMinutes<0||v.defaultBreakMinutes>1440||['eveningStart','eveningEnd','nightStart','nightEnd','eveStart'].some(k=>!Number.isFinite(minutes(v[k])))||Object.entries(v).some(([k,x])=>['eveningValue','nightValue','saturday','sunday','holiday','evePercent'].includes(k)&&(!Number.isFinite(x)||x<0));
     if(errors){msg.className='toast error';msg.textContent='Tarkista palkka, korvausten määrät ja päivämäärä.';return}
     const old=[...data.versions];data.versions=data.versions.filter(x=>x.effective!==v.effective);data.versions.push(v);data.versions.sort((a,b)=>a.effective.localeCompare(b.effective));
     if(!persist()){data.versions=old;return}
     msg.className='toast';msg.textContent='Palkkaversio tallennettu. Aiemmat työvuorot säilyvät ennallaan.';
+    if(!editingId&&!breakTouched)el('breakMinutes').value=String(defaultBreakFor(el('shiftDate').value));
     drawVersions();renderPreview();
   });
   el('shiftList').addEventListener('click',e=>{
@@ -532,11 +604,51 @@
     const file=e.target.files[0];if(!file)return;
     try{const obj=JSON.parse(await file.text());if(obj.format!=='PayCheck-v1'||!validState(obj.data))throw Error('Tuntematon tiedostomuoto.');
       if(!confirm('Palautus korvaa kaikki tämän selaimen nykyiset PayCheck-tiedot. Jatketaanko?'))return;
-      const old=data;data=obj.data;if(!persist()){data=old;return}fillSettings();drawHome();renderPreview();alert('Varmuuskopio palautettu.');
+      const old=data;data=obj.data;if(!persist()){data=old;return}fillSettings();resetEdit();drawHome();renderPreview();alert('Varmuuskopio palautettu.');
     }catch(err){alert('Varmuuskopiota ei voitu avata: '+err.message)}finally{e.target.value=''}
   });
-  fillSettings();renderPreview();drawHome();
+  // Paikallisen tallennuksen säilytyspyyntö on vapaaehtoinen, eikä ole
+  // varmuuskopio. Kaikki nykyiset kirjaukset käyttävät samaa tallennusavainta.
+  const storageInfo=el('storageInfo');
+  async function updateStorageInfo(){
+    if(!navigator.storage || typeof navigator.storage.persisted!=='function'){
+      storageInfo.textContent='Selain ei tarjoa erillistä pysyvän tallennuksen tilatietoa. Paikallinen tallennus toimii silti. Ota säännöllinen JSON-varmuuskopio.';
+      return;
+    }
+    try{
+      const granted=await navigator.storage.persisted();
+      storageInfo.textContent=granted
+        ? 'Pysyvä tallennus on sallittu tässä ympäristössä. Säilytä silti JSON-varmuuskopio erillään puhelimesta.'
+        : 'Paikallinen tallennus on käytössä, mutta pysyvää tallennusta ei ole vahvistettu. Ota JSON-varmuuskopio.';
+    }catch(error){storageInfo.textContent='Tallennuksen pysyvyyttä ei voitu tarkistaa. Ota JSON-varmuuskopio.'}
+  }
+  el('requestStorage').addEventListener('click',async()=>{
+    if(!navigator.storage || typeof navigator.storage.persist!=='function'){
+      storageInfo.textContent='Tämä selain ei tue tallennuksen pysyvyyden pyyntöä. Kirjaukset tallentuvat silti paikallisesti, mutta varmuuskopio on tärkeä.';
+      return;
+    }
+    try{
+      const granted=await navigator.storage.persist();
+      storageInfo.textContent=granted
+        ? 'Pysyvän paikallisen tallennuksen lupa saatu. Huomaa, että sovelluksen tai tietojen poistaminen voi silti hävittää kirjaukset.'
+        : 'Selain ei myöntänyt pysyvän tallennuksen lupaa. Kirjaukset tallentuvat edelleen paikallisesti. Ota JSON-varmuuskopio.';
+    }catch(error){storageInfo.textContent='Pyyntöä ei voitu suorittaa. Kirjaukset tallentuvat edelleen paikallisesti. Ota JSON-varmuuskopio.'}
+  });
+  updateStorageInfo();
+  fillSettings();
+  el('breakMinutes').value=String(defaultBreakFor(el('shiftDate').value));
+  renderPreview();drawHome();
 })();
+</script>
+<script>
+  // PWA: tallenna sovelluksen tiedostot, jotta asennettu PayCheck toimii myös offline-tilassa.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(error => {
+        console.warn('PayCheckin offline-tila ei ole käytettävissä:', error);
+      });
+    });
+  }
 </script>
 </body>
 </html>
